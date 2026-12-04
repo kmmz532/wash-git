@@ -2,7 +2,7 @@
   "name": "wash-git",
   "displayName": "Wash Git",
   "description": "git command for Wash, the Web Unix-like Shell",
-  "version": "0.0.1",
+  "version": "0.0.2",
   "publisher": "kmmz1127",
   "license": "MIT",
   "icon": "images/icon.png",
