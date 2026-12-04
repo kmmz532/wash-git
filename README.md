@@ -4,6 +4,11 @@ English | [日本語](README.ja.md)
 Adds a `git` command to the [Wash](https://github.com/kmmz532/vscode-wash) terminal.<br />
 Use it to work with local repositories where Git is not installed, or in VSCode for Web (vscode.dev) with a local folder open. No Git installation is required.
 
+- https://marketplace.visualstudio.com/items?itemName=kmmz1127.wash-git
+- https://open-vsx.org/extension/kmmz1127/wash-git
+
+<img width="788" height="339" alt="image" src="https://github.com/user-attachments/assets/faef3439-66db-47e5-882f-75aa6a412374" />
+
 ## Usage
 1. Install this extension. Wash (`kmmz1127.vscode-wash`) is installed with it
 2. Open a Wash terminal from the terminal profile list, or run `Wash: Open Terminal` from the Command Palette
