@@ -1,0 +1,39 @@
+{
+  "name": "wash-git",
+  "displayName": "Wash Git",
+  "description": "git command for Wash, the Web Unix-like Shell",
+  "version": "0.0.1",
+  "publisher": "kmmz1127",
+  "license": "MIT",
+  "private": true,
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/kmmz532/wash-git.git"
+  },
+  "engines": {
+    "vscode": "^1.90.0"
+  },
+  "browser": "./dist/extension.js",
+  "activationEvents": [
+    "onStartupFinished"
+  ],
+  "extensionDependencies": [
+    "kmmz1127.vscode-wash"
+  ],
+  "scripts": {
+    "build": "esbuild --bundle --format=cjs --platform=browser --external:vscode --inject:./src/shims/buffer.ts src/extension.ts --outfile=dist/extension.js --sourcemap",
+    "typecheck": "tsc --noEmit",
+    "test": "tsx --test test/*.test.mts",
+    "vscode:prepublish": "npm run build"
+  },
+  "dependencies": {
+    "buffer": "6.0.3",
+    "isomorphic-git": "1.45.0"
+  },
+  "devDependencies": {
+    "@types/vscode": "^1.90.0",
+    "esbuild": "^0.28.2",
+    "tsx": "4.23.15",
+    "typescript": "^7.0.2"
+  }
+}
