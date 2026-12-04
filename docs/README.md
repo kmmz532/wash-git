@@ -20,6 +20,11 @@ npm ci
 npm run typecheck
 npm test
 npm run build
+npm run test:web
 ```
 
-`npm test` は、メモリ上のファイルシステムでコマンドを実行して確認する。CIでは型チェック、テスト、ビルドを実行する。
+`npm test` は、メモリ上のファイルシステムでコマンドを実行して確認する。
+
+`npm run test:web` は、VS Code for the Webにvscode-washと本拡張を読み込み、Washのターミナルから `git` を実行して確認する。vscode-washはGitHubから取得してビルドする。環境変数 `WASH_EXTENSION_PATH` にビルド済みのvscode-washのフォルダーを指定すると、取得とビルドを省略する。
+
+CIでは型チェック、テスト、ビルド、`npm run test:web` を実行する。

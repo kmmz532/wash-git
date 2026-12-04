@@ -39,7 +39,9 @@
     "build": "esbuild --bundle --format=cjs --platform=browser --external:vscode --inject:./src/shims/buffer.ts src/extension.ts --outfile=dist/extension.js --sourcemap",
     "typecheck": "tsc --noEmit",
     "test": "tsx --test test/*.test.mts",
-    "vscode:prepublish": "npm run build"
+    "vscode:prepublish": "npm run build",
+    "build:test": "esbuild --bundle --format=cjs --platform=browser --external:vscode src/test/web.ts --outfile=dist/test.js",
+    "test:web": "npm run build && npm run build:test && node scripts/test-web.mjs"
   },
   "dependencies": {
     "buffer": "6.0.3",
@@ -47,6 +49,7 @@
   },
   "devDependencies": {
     "@types/vscode": "^1.90.0",
+    "@vscode/test-web": "0.0.81",
     "esbuild": "^0.28.2",
     "tsx": "4.23.15",
     "typescript": "^7.0.2"
