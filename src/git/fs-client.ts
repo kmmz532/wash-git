@@ -1,6 +1,6 @@
 // WashFileSystemを、isomorphic-gitが要求するファイルシステム（FsClient）へ変換する。
 import type { PromiseFsClient } from "isomorphic-git";
-import type { WashFileSystem } from "../api";
+import type { WashFileSystem } from "../api.js";
 
 const encoder = new TextEncoder();
 const decoder = new TextDecoder();

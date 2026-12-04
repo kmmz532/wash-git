@@ -42,6 +42,8 @@
     "test": "tsx --test test/*.test.mts",
     "vscode:prepublish": "npm run build && node scripts/notices.mjs",
     "release": "node scripts/publish.mjs",
+    "build:npm": "tsc -p tsconfig.npm.json && node scripts/prepare-npm.mjs",
+    "pack:npm": "npm run build:npm && npm pack ./dist/npm",
     "build:test": "esbuild --bundle --format=cjs --platform=browser --external:vscode src/test/web.ts --outfile=dist/test.js",
     "test:web": "npm run build && npm run build:test && node scripts/test-web.mjs"
   },

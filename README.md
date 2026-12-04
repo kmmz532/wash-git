@@ -2,7 +2,7 @@
 English | [日本語](README.ja.md)
 
 Adds a `git` command to the [Wash](https://github.com/kmmz532/vscode-wash) terminal.<br />
-Use it to work with local repositories where Git is not installed, or in VS Code for the Web (vscode.dev) with a local folder open. No Git installation is required.
+Use it to work with local repositories where Git is not installed, or in VSCode for Web (vscode.dev) with a local folder open. No Git installation is required.
 
 ## Usage
 1. Install this extension. Wash (`kmmz1127.vscode-wash`) is installed with it
@@ -36,7 +36,7 @@ A commit needs an author name and email address. Set them for each repository wi
 | `git config <name> [<value>]` | Get or set repository options |
 
 ## Limitations
-- Remote operations such as `clone`, `fetch`, `pull`, and `push` are not supported. For GitHub repositories, use the GitHub Repositories extension in VS Code for the Web
+- Remote operations such as `clone`, `fetch`, `pull`, and `push` are not supported. For GitHub repositories, use the GitHub Repositories extension in VSCode for Web
 - `git config --global` is not supported
 - `merge`, `rebase`, and `stash` are not supported
 - Symbolic links are not supported

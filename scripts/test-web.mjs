@@ -1,4 +1,4 @@
-// vscode-washを用意し、本拡張と合わせてVS Code for the Webでテストする。
+// vscode-washを用意し、本拡張と合わせてVSCode for Webでテストする。
 // WASH_EXTENSION_PATH にビルド済みのvscode-washのフォルダーを指定すると、取得とビルドを省略する。
 import { execFileSync } from "node:child_process";
 import { cpSync, existsSync, mkdirSync, rmSync } from "node:fs";

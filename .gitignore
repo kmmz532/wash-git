@@ -2,6 +2,7 @@ node_modules/
 dist/
 .vscode-test-web/
 *.vsix
+kmmz1127-wash-git-*.tgz
 .vscode-test-workspace/
 .wash-test/
 .env

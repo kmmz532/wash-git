@@ -1,8 +1,8 @@
 // git コマンド。WashApiのコマンドの型だけを利用し、VS Codeの実行時APIには依存しない。
 import git, { STAGE, TREE, type PromiseFsClient, type WalkerEntry } from "isomorphic-git";
-import type { ExecResult, WashCommand, WashCommandContext } from "../api";
-import { unifiedDiff } from "./diff";
-import { createFsClient } from "./fs-client";
+import type { ExecResult, WashCommand, WashCommandContext } from "../api.js";
+import { unifiedDiff } from "./diff.js";
+import { createFsClient } from "./fs-client.js";
 
 const USAGE = `usage: git <command> [<args>]
 

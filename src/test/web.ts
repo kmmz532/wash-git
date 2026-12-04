@@ -1,4 +1,4 @@
-// VS Code for the Webにvscode-washと本拡張を読み込み、Washのターミナルから git を実行する。
+// VSCode for Webにvscode-washと本拡張を読み込み、Washのターミナルから git を実行する。
 import * as vscode from "vscode";
 
 const DONE = "WASH_GIT_DONE";
