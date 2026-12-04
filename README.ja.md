@@ -4,6 +4,12 @@
 [Wash](https://github.com/kmmz532/vscode-wash)のターミナルに `git` コマンドを追加するVS Code拡張機能<br />
 Gitを導入していない環境や、Web版（vscode.dev）でローカルフォルダーを開いた環境で、ローカルのリポジトリを操作できる。Gitのインストールは不要
 
+
+- https://marketplace.visualstudio.com/items?itemName=kmmz1127.wash-git
+- https://open-vsx.org/extension/kmmz1127/wash-git
+
+<img width="788" height="339" alt="image" src="https://github.com/user-attachments/assets/faef3439-66db-47e5-882f-75aa6a412374" />
+
 ## 使い方
 1. この拡張機能をインストールする。Wash（`kmmz1127.vscode-wash`）も同時にインストールされる
 2. ターミナルのプロファイル一覧、またはコマンドパレットの `Wash: Open Terminal` からWashのターミナルを開く
