@@ -98,6 +98,31 @@ test("switches branches and restores files", async () => {
   assert.equal(new TextDecoder().decode(await fs.readFile("/repo/a.txt")), "main\n");
 });
 
+test("initializes without creating a hooks directory", async () => {
+  const { fs, git } = setup();
+  const createDirectory = fs.createDirectory;
+  fs.createDirectory = async (path) => {
+    if (path.endsWith("/.git/hooks")) {
+      throw Object.assign(new Error("hooks directory blocked"), { code: "EIO" });
+    }
+    await createDirectory(path);
+  };
+  const result = await git("init");
+  assert.equal(result.exitCode, 0, result.stderr);
+  assert.match((await git("status")).stdout, /^On branch main/);
+});
+
+test("explains when the filesystem rejects writes to Git metadata", async () => {
+  const { fs, git } = setup();
+  fs.writeFile = async (path) => {
+    throw Object.assign(new Error(`EIO: cannot write ${path}`), { code: "EIO" });
+  };
+  const result = await git("init");
+  assert.equal(result.exitCode, 128);
+  assert.match(result.stderr, /\.git\/config/);
+  assert.match(result.stderr, /initialize the repository with Git in a local terminal/);
+});
+
 test("explains unsupported and invalid uses", async () => {
   const { fs, git } = setup();
   await fs.createDirectory("/repo");

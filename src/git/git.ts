@@ -188,7 +188,14 @@ async function init(args: string[], ctx: WashCommandContext): Promise<ExecResult
   const existed = await ctx.fs.stat(`${dir}/.git`).then(() => true, () => false);
   await ctx.fs.createDirectory(dir);
   const defaultBranch = values.get("-b")?.[0] ?? values.get("--initial-branch")?.[0] ?? "main";
-  await git.init({ fs, dir, defaultBranch });
+  try {
+    await git.init({ fs, dir, defaultBranch, noHooks: true });
+  } catch (error) {
+    if (error instanceof Error && "code" in error && ["EACCES", "EPERM", "EROFS", "EIO"].includes(String(error.code))) {
+      throw new GitError(`fatal: ${error.message}\nhint: Git needs write access to .git metadata. If your browser restricts those writes, initialize the repository with Git in a local terminal.`);
+    }
+    throw error;
+  }
   return ok(`${existed ? "Reinitialized existing" : "Initialized empty"} Git repository in ${dir === "/" ? "" : dir}/.git/\n`);
 }
 

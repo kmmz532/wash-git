@@ -36,6 +36,7 @@ git commit -m "First commit"
 | `git config <name> [<value>]` | リポジトリの設定を取得・変更する |
 
 ## 制限
+- ブラウザによっては、VS Code for the Web で開いたローカルフォルダーの `.git` に書き込めない場合があります。初期化が拒否された場合は、ローカル端末で `git init` を実行してください。初期化後も、リポジトリ設定の変更などはブラウザの制限を受ける場合があります。
 - `clone`、`fetch`、`pull`、`push` などのリモート操作には対応しない。GitHubのリポジトリは、Web版のGitHub Repositories拡張で操作する
 - `git config --global` には対応しない
 - `merge`、`rebase`、`stash` には対応しない

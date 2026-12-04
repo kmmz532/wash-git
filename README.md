@@ -36,6 +36,7 @@ A commit needs an author name and email address. Set them for each repository wi
 | `git config <name> [<value>]` | Get or set repository options |
 
 ## Limitations
+- Some browsers restrict writes to `.git` in local folders opened in VS Code for the Web. If initialization is blocked, run `git init` in a local terminal. The browser may still restrict operations such as changing repository configuration.
 - Remote operations such as `clone`, `fetch`, `pull`, and `push` are not supported. For GitHub repositories, use the GitHub Repositories extension in VSCode for Web
 - `git config --global` is not supported
 - `merge`, `rebase`, and `stash` are not supported
