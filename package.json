@@ -5,6 +5,7 @@
   "version": "0.0.1",
   "publisher": "kmmz1127",
   "license": "MIT",
+  "icon": "images/icon.png",
   "private": false,
   "repository": {
     "type": "git",
@@ -39,7 +40,8 @@
     "build": "esbuild --bundle --format=cjs --platform=browser --external:vscode --inject:./src/shims/buffer.ts src/extension.ts --outfile=dist/extension.js --sourcemap",
     "typecheck": "tsc --noEmit",
     "test": "tsx --test test/*.test.mts",
-    "vscode:prepublish": "npm run build",
+    "vscode:prepublish": "npm run build && node scripts/notices.mjs",
+    "release": "node scripts/publish.mjs",
     "build:test": "esbuild --bundle --format=cjs --platform=browser --external:vscode src/test/web.ts --outfile=dist/test.js",
     "test:web": "npm run build && npm run build:test && node scripts/test-web.mjs"
   },
