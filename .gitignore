@@ -4,3 +4,4 @@ dist/
 *.vsix
 .vscode-test-workspace/
 .wash-test/
+.env
