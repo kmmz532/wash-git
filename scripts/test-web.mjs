@@ -14,6 +14,8 @@ if (!wash) {
   if (!existsSync(wash)) {
     run("git", ["clone", "--depth=1", "--recurse-submodules", "--shallow-submodules", "https://github.com/kmmz532/vscode-wash.git", wash], root);
   }
+  // vscode-washはサブモジュールのwashをソースのまま取り込むため、washの依存も入れる。
+  run("npm", ["ci", "--ignore-scripts"], join(wash, "wash"));
   run("npm", ["ci", "--ignore-scripts"], wash);
   run("npm", ["run", "build"], wash);
 }
