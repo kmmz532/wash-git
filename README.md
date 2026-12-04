@@ -1,45 +1,50 @@
 # Wash Git
+English | [日本語](README.ja.md)
 
-[Wash](https://github.com/kmmz532/vscode-wash)のターミナルに `git` コマンドを追加するVS Code拡張機能です。`git` を導入していない環境や、VS Code for the Webでローカルフォルダーを開いた環境で、ローカルのリポジトリを操作できます。
+Adds a `git` command to the [Wash](https://github.com/kmmz532/vscode-wash) terminal.<br />
+Use it to work with local repositories where Git is not installed, or in VS Code for the Web (vscode.dev) with a local folder open. No Git installation is required.
 
-Git本体の代わりに [isomorphic-git](https://isomorphic-git.org/) を使用します。インストールすると、依存先のWash（`kmmz1127.vscode-wash`）も導入されます。
-
-## 対応するコマンド
-
-| コマンド | 内容 |
-| --- | --- |
-| `git init [-b <branch>] [<dir>]` | リポジトリを作成する。既定のブランチは `main` |
-| `git status [-s]` | 作業ツリーの状態を表示する |
-| `git add <path>...`、`git add -A` | 変更をインデックスに追加する。削除したファイルも反映する |
-| `git rm [--cached] [-r] <path>...` | ファイルを削除し、インデックスから除く |
-| `git restore [--staged] <path>...` | 作業ツリーの変更を取り消す。`--staged` ではインデックスから除く |
-| `git reset [<path>...]` | インデックスから除く |
-| `git commit -m <message> [-a]` | コミットする |
-| `git log [--oneline] [-n <count>]` | コミットの履歴を表示する |
-| `git diff [--cached] [<path>...]` | 差分を表示する |
-| `git branch [<name>]`、`git branch -d <name>` | ブランチを一覧表示・作成・削除する |
-| `git switch [-c] <branch>`、`git checkout [-b] <branch>` | ブランチを切り替える |
-| `git config <name> [<value>]` | リポジトリの設定を取得・変更する |
-
-コミットには作者の名前とメールアドレスが必要です。リポジトリごとに `git config user.name` と `git config user.email` で設定するか、環境変数 `GIT_AUTHOR_NAME`、`GIT_AUTHOR_EMAIL` で指定します。
-
-## 制約
-
-- `clone`、`fetch`、`pull`、`push` などのリモート操作には対応していません。GitHubのリポジトリは、VS Code for the WebでGitHub Repositories拡張を使用して操作してください。
-- `git config --global` には対応していません。
-- `merge`、`rebase`、`stash` には対応していません。
-- シンボリックリンクは扱えません。
-
-## 開発
+## Usage
+1. Install this extension. Wash (`kmmz1127.vscode-wash`) is installed with it
+2. Open a Wash terminal from the terminal profile list, or run `Wash: Open Terminal` from the Command Palette
+3. Run `git` commands in the folder of your project
 
 ```sh
-npm ci
-npm test
-npm run build
+git init
+git config user.name "Your Name"
+git config user.email "you@example.com"
+git add .
+git commit -m "First commit"
 ```
 
-`src/git/` はWashApiの型だけを参照し、VS Codeの実行時APIに依存しません。`src/extension.ts` は、コマンドをWashへ登録する処理だけを持ちます。`src/api.ts` はvscode-washの同名のファイルを複製したものです。
+A commit needs an author name and email address. Set them for each repository with `git config`, or with the `GIT_AUTHOR_NAME` and `GIT_AUTHOR_EMAIL` environment variables.
 
-## ライセンス
+## Supported commands
+| Command | Description |
+| --- | --- |
+| `git init [-b <branch>] [<dir>]` | Create a repository. The default branch is `main` |
+| `git status [-s]` | Show the working tree status |
+| `git add <path>...`, `git add -A` | Add changes to the index, including deleted files |
+| `git rm [--cached] [-r] <path>...` | Remove files from the working tree and the index |
+| `git restore [--staged] <path>...` | Discard changes in the working tree, or unstage with `--staged` |
+| `git reset [<path>...]` | Unstage files |
+| `git commit -m <message> [-a]` | Record changes |
+| `git log [--oneline] [-n <count>]` | Show the commit history |
+| `git diff [--cached] [<path>...]` | Show changes |
+| `git branch [<name>]`, `git branch -d <name>` | List, create, or delete branches |
+| `git switch [-c] <branch>`, `git checkout [-b] <branch>` | Switch branches |
+| `git config <name> [<value>]` | Get or set repository options |
 
-MIT
+## Limitations
+- Remote operations such as `clone`, `fetch`, `pull`, and `push` are not supported. For GitHub repositories, use the GitHub Repositories extension in VS Code for the Web
+- `git config --global` is not supported
+- `merge`, `rebase`, and `stash` are not supported
+- Symbolic links are not supported
+
+## Bug reports and feature requests
+- https://github.com/kmmz532/wash-git/issues
+
+For developers, see [docs/README.md](docs/README.md).
+
+## License
+- MIT

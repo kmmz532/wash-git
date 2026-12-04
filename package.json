@@ -5,14 +5,29 @@
   "version": "0.0.1",
   "publisher": "kmmz1127",
   "license": "MIT",
-  "private": true,
+  "private": false,
   "repository": {
     "type": "git",
     "url": "git+https://github.com/kmmz532/wash-git.git"
   },
+  "bugs": {
+    "url": "https://github.com/kmmz532/wash-git/issues"
+  },
+  "homepage": "https://github.com/kmmz532/wash-git#readme",
   "engines": {
     "vscode": "^1.90.0"
   },
+  "categories": [
+    "Other"
+  ],
+  "keywords": [
+    "git",
+    "wash",
+    "terminal",
+    "shell",
+    "vscode.dev",
+    "isomorphic-git"
+  ],
   "browser": "./dist/extension.js",
   "activationEvents": [
     "onStartupFinished"
