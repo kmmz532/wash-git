@@ -137,20 +137,20 @@ test("refuses to delete an unmerged branch unless forced", async () => {
   const { fs, git, write } = setup();
   await fs.createDirectory("/repo");
   await git("init");
-  await write("/repo/a.txt", "base\\n");
+  await write("/repo/a.txt", "base\n");
   await git("add a.txt");
   await git("commit -m base");
   await git("switch -c topic");
-  await write("/repo/a.txt", "topic\\n");
+  await write("/repo/a.txt", "topic\n");
   await git("commit -a -m topic");
   await git("switch main");
 
   const refused = await git("branch -d topic");
   assert.equal(refused.exitCode, 1);
   assert.match(refused.stderr, /not fully merged/);
-  assert.deepEqual((await git("branch")).stdout, "  main\\n  topic\\n");
+  assert.deepEqual((await git("branch")).stdout, "  main\n  topic\n");
 
   const forced = await git("branch -D topic");
   assert.equal(forced.exitCode, 0, forced.stderr);
-  assert.deepEqual((await git("branch")).stdout, "* main\\n");
+  assert.deepEqual((await git("branch")).stdout, "* main\n");
 });
