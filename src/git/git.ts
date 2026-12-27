@@ -446,11 +446,18 @@ async function branch(args: string[], repo: Repo): Promise<ExecResult> {
   if (flags.has("-d") || flags.has("-D") || flags.has("--delete")) {
     if (rest.length === 0) throw new GitError("fatal: branch name required");
     const current = await currentBranch(repo);
+    const force = flags.has("-D");
     const lines: string[] = [];
     for (const name of rest) {
       if (name === current) throw new GitError(`error: cannot delete branch '${name}' used by worktree`, 1);
       const oid = await git.resolveRef({ fs: repo.fs, dir: repo.dir, ref: name }).catch(() => undefined);
       if (!oid) throw new GitError(`error: branch '${name}' not found`, 1);
+      if (!force && current && await hasCommits(repo)) {
+        const reachable = await git.log({ fs: repo.fs, dir: repo.dir, ref: current });
+        if (!reachable.some(({ oid: commitOid }) => commitOid === oid)) {
+          throw new GitError(`error: the branch '${name}' is not fully merged`, 1);
+        }
+      }
       await git.deleteBranch({ fs: repo.fs, dir: repo.dir, ref: name });
       lines.push(`Deleted branch ${name} (was ${oid.slice(0, 7)}).\n`);
     }
